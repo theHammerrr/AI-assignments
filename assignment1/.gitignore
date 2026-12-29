@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+*.duckdb*
+*.sqlite*
+etl/.dlt/pipelines/
+etl/.dlt/secrets.toml
+target/
+logs/
+lab_runs/
+.user.yml
