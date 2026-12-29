@@ -1,0 +1,139 @@
+python pipelines/02_dlt_pipeline.py --offline
+Pipeline shop_il load step finished in 0.23 seconds
+1 load package(s) were loaded to destination duckdb and into dataset raw
+The duckdb destination used duckdb:///assignment1/etl/warehouse.duckdb location to store data
+Load package 1798580432.7315748 is LOADED and contains no failed jobs
+orders written in this run: 0
+
+טבלאות ב-raw:
+  customers                       128 rows
+  github_issues                    40 rows
+  github_issues__labels            42 rows
+  orders                          600 rows
+  products                          8 rows
+  reviews                         310 rows
+  reviews__tags                   284 rows
+python pipelines/04_reviews_pipeline.py
+Pipeline shop_il_reviews load step finished in 0.19 seconds
+1 load package(s) were loaded to destination duckdb and into dataset raw
+The duckdb destination used duckdb:///assignment1/etl/warehouse.duckdb location to store data
+Load package 1798580434.920435 is LOADED and contains no failed jobs
+cd dbt_project && dbt build --profiles-dir .
+21:40:37  Running with dbt=1.12.6
+21:40:38  Registered adapter: duckdb=1.11.1
+21:40:38  Found 8 models, 26 data tests, 5 sources, 515 macros
+21:40:38  
+21:40:38  Concurrency: 4 threads (target='dev')
+21:40:38  
+21:40:39  4 of 34 START sql view model staging.stg_reviews ............................... [RUN]
+21:40:39  1 of 34 START sql view model staging.stg_customers ............................. [RUN]
+21:40:39  2 of 34 START sql view model staging.stg_orders ................................ [RUN]
+21:40:39  3 of 34 START sql view model staging.stg_products .............................. [RUN]
+21:40:39  3 of 34 OK created sql view model staging.stg_products ......................... [OK in 0.28s]
+21:40:39  2 of 34 OK created sql view model staging.stg_orders ........................... [OK in 0.29s]
+21:40:39  6 of 34 START test unique_stg_products_product_id .............................. [RUN]
+21:40:39  4 of 34 OK created sql view model staging.stg_reviews .......................... [OK in 0.31s]
+21:40:39  5 of 34 START test not_null_stg_products_product_id ............................ [RUN]
+21:40:39  1 of 34 OK created sql view model staging.stg_customers ........................ [OK in 0.30s]
+21:40:39  7 of 34 START test accepted_values_stg_orders_status__paid__refunded__pending__cancelled  [RUN]
+21:40:39  8 of 34 START test not_null_stg_orders_order_id ................................ [RUN]
+21:40:39  5 of 34 PASS not_null_stg_products_product_id .................................. [PASS in 0.14s]
+21:40:39  6 of 34 PASS unique_stg_products_product_id .................................... [PASS in 0.16s]
+21:40:39  9 of 34 START test unique_stg_orders_order_id .................................. [RUN]
+21:40:39  8 of 34 PASS not_null_stg_orders_order_id ...................................... [PASS in 0.10s]
+21:40:39  10 of 34 START test accepted_values_stg_reviews_rating__False__1__2__3__4__5 ... [RUN]
+21:40:39  7 of 34 PASS accepted_values_stg_orders_status__paid__refunded__pending__cancelled  [PASS in 0.13s]
+21:40:39  11 of 34 START test not_null_stg_reviews_product_id ............................ [RUN]
+21:40:39  12 of 34 START test not_null_stg_reviews_rating ................................ [RUN]
+21:40:39  9 of 34 PASS unique_stg_orders_order_id ........................................ [PASS in 0.09s]
+21:40:39  13 of 34 START test not_null_stg_reviews_review_id ............................. [RUN]
+21:40:39  11 of 34 PASS not_null_stg_reviews_product_id .................................. [PASS in 0.10s]
+21:40:39  14 of 34 START test relationships_stg_reviews_product_id__product_id__ref_stg_products_  [RUN]
+21:40:39  12 of 34 PASS not_null_stg_reviews_rating ...................................... [PASS in 0.11s]
+21:40:39  10 of 34 PASS accepted_values_stg_reviews_rating__False__1__2__3__4__5 ......... [PASS in 0.14s]
+21:40:39  15 of 34 START test unique_stg_reviews_review_id ............................... [RUN]
+21:40:39  16 of 34 START test not_null_stg_customers_customer_id ......................... [RUN]
+21:40:39  13 of 34 PASS not_null_stg_reviews_review_id ................................... [PASS in 0.12s]
+21:40:39  17 of 34 START test not_null_stg_customers_email ............................... [RUN]
+21:40:39  14 of 34 PASS relationships_stg_reviews_product_id__product_id__ref_stg_products_  [PASS in 0.13s]
+21:40:39  18 of 34 START test relationships_stg_orders_customer_id__customer_id__ref_stg_customers_  [RUN]
+21:40:39  16 of 34 PASS not_null_stg_customers_customer_id ............................... [PASS in 0.10s]
+21:40:39  19 of 34 START test unique_stg_customers_customer_id ........................... [RUN]
+21:40:39  15 of 34 PASS unique_stg_reviews_review_id ..................................... [PASS in 0.14s]
+21:40:39  20 of 34 START test unique_stg_customers_email ................................. [RUN]
+21:40:39  17 of 34 PASS not_null_stg_customers_email ..................................... [PASS in 0.13s]
+21:40:39  18 of 34 WARN 19 relationships_stg_orders_customer_id__customer_id__ref_stg_customers_  [WARN 19 in 0.12s]
+21:40:39  19 of 34 PASS unique_stg_customers_customer_id ................................. [PASS in 0.09s]
+21:40:39  20 of 34 PASS unique_stg_customers_email ....................................... [PASS in 0.07s]
+21:40:39  21 of 34 START sql table model marts.fct_orders ................................ [RUN]
+21:40:40  21 of 34 OK created sql table model marts.fct_orders ........................... [OK in 0.23s]
+21:40:40  23 of 34 START test not_null_fct_orders_order_id ............................... [RUN]
+21:40:40  24 of 34 START test unique_fct_orders_order_id ................................. [RUN]
+21:40:40  22 of 34 START test not_null_fct_orders_amount ................................. [RUN]
+21:40:40  23 of 34 PASS not_null_fct_orders_order_id ..................................... [PASS in 0.13s]
+21:40:40  22 of 34 PASS not_null_fct_orders_amount ....................................... [PASS in 0.11s]
+21:40:40  24 of 34 PASS unique_fct_orders_order_id ....................................... [PASS in 0.13s]
+21:40:40  26 of 34 START sql table model marts.mart_daily_revenue ........................ [RUN]
+21:40:40  27 of 34 START sql table model marts.mart_product_reviews ...................... [RUN]
+21:40:40  25 of 34 START sql table model marts.dim_customers ............................. [RUN]
+21:40:40  26 of 34 OK created sql table model marts.mart_daily_revenue ................... [OK in 0.14s]
+21:40:40  28 of 34 START test assert_no_negative_revenue ................................. [RUN]
+21:40:40  29 of 34 START test not_null_mart_daily_revenue_order_date ..................... [RUN]
+21:40:40  27 of 34 OK created sql table model marts.mart_product_reviews ................. [OK in 0.18s]
+21:40:40  30 of 34 START test unique_mart_daily_revenue_order_date ....................... [RUN]
+21:40:40  25 of 34 OK created sql table model marts.dim_customers ........................ [OK in 0.19s]
+21:40:40  31 of 34 START test not_null_mart_product_reviews_product_id ................... [RUN]
+21:40:40  28 of 34 PASS assert_no_negative_revenue ....................................... [PASS in 0.12s]
+21:40:40  32 of 34 START test unique_mart_product_reviews_product_id ..................... [RUN]
+21:40:40  29 of 34 PASS not_null_mart_daily_revenue_order_date ........................... [PASS in 0.12s]
+21:40:40  33 of 34 START test not_null_dim_customers_customer_id ......................... [RUN]
+21:40:40  30 of 34 PASS unique_mart_daily_revenue_order_date ............................. [PASS in 0.13s]
+21:40:40  34 of 34 START test unique_dim_customers_customer_id ........................... [RUN]
+21:40:40  31 of 34 PASS not_null_mart_product_reviews_product_id ......................... [PASS in 0.14s]
+21:40:40  32 of 34 PASS unique_mart_product_reviews_product_id ........................... [PASS in 0.12s]
+21:40:40  33 of 34 PASS not_null_dim_customers_customer_id ............................... [PASS in 0.11s]
+21:40:40  34 of 34 PASS unique_dim_customers_customer_id ................................. [PASS in 0.08s]
+21:40:40  
+21:40:40  Finished running 4 table models, 26 data tests, 4 view models in 0 hours 0 minutes and 1.91 seconds (1.91s).
+21:40:40  
+21:40:40  Completed with 1 warning:
+21:40:40  
+21:40:40  [WARNING]: in test relationships_stg_orders_customer_id__customer_id__ref_stg_customers_ (models/staging/_staging.yml)
+21:40:40  [WARNING]: Got 19 results, configured to warn if != 0
+21:40:40  
+21:40:40    compiled code at target/compiled/shop_il/models/staging/_staging.yml/relationships_stg_orders_96411fe0c89b49c3f4da955dfd358ba0.sql
+21:40:40  
+21:40:40  Done. PASS=33 WARN=1 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=34
+make check
+make[1]: Entering directory 'assignment1/etl'
+python exercises/check_exercise.py 1 2 3
+
+שלב 1 - dlt: raw.reviews
+  ✅ raw.reviews מכילה 310 שורות (נמצאו 310)
+  ✅ dlt יצר טבלת-בת raw.reviews__tags מהרשימה tags
+  ✅ השדה המקונן product.id נורמל לעמודה product__id
+
+שלב 2 - dbt: staging.stg_reviews
+  ✅ אין כפילויות review_id (289 שורות, 289 ייחודיות)
+  ✅ כל הדירוגים בין 1 ל-5
+  ✅ אין טקסטים ריקים
+  ✅ מספר השורות הוא 289 (נמצאו 289)
+  ✅ נשמרו בדיוק מזהי הביקורות החוקיות מהמקור
+
+שלב 3 - dbt: marts.mart_product_reviews
+  ✅ שורה לכל אחד מ-8 המוצרים (נמצאו 8)
+  ✅ avg_rating נכון לכל מוצר
+  ✅ review_count נכון לכל מוצר
+  ✅ negative_reviews נכון לכל מוצר
+  ✅ revenue תואם ל-fct_orders (רק paid)
+  ✅ paid_orders תואם למספר ההזמנות ששולמו
+
+🎉 14/14 בדיקות עברו
+python exercises/verify_batch.py
+raw.orders (600, 600)
+staging.stg_orders (600, 600)
+marts.fct_orders (549, 549)
+raw / rating / text / unique (310, 304, 298, 289)
+paid / ILS (402, Decimal('97210.10'))
+tags 284
+make[1]: Leaving directory 'assignment1/etl'

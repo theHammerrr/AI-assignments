@@ -1,0 +1,4 @@
+grace_s,first_close,orders,revenue_cents,reviews,negative_reviews,late_orders,late_order_cents,late_reviews
+0,2026-11-01T10:01:00.818+00:00,279,5691690,0,0,21,432480,0
+10,2026-11-01T10:01:10.750+00:00,286,5795430,0,0,14,328740,0
+120,2026-11-01T10:03:00.524+00:00,300,6124170,0,0,0,0,0
